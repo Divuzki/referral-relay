@@ -6,3 +6,18 @@ The in-process adapters demonstrate preauthorization Claim submission, inquiry, 
 
 ## Decision record
 Record incoming deliveries separately from applying transitions. An exact duplicate remains visible in the journal and cannot change the case twice. A reused message identifier with a different payload raises an error. After an ambiguous timeout, recover the accepted case using its original identifier.
+
+## Coordinator walkthrough
+Run these commands in sequence; each command opens a fresh process. The clinic and simulated payer store their state separately.
+
+```sh
+python clinic.py submit --timeout
+python clinic.py inquire
+python clinic.py inquire
+python clinic.py request-document
+python clinic.py queue
+python clinic.py attach
+python clinic.py history
+```
+
+The second inquiry records a duplicate delivery. The document request remains visible until the coordinator attaches the fictional referral. Use --db to choose a new demo database.
